@@ -5,6 +5,8 @@ what each one is, how it behaves, what artifacts it has, and which parameters
 turn it. Everything renders live in the browser; there is no build step and no
 network access at runtime.
 
+**[Live demo](https://okita-io.github.io/noisedemo/)**
+
 ## Run it
 
 Open `index.html` directly (works from `file://`), or serve the folder:
