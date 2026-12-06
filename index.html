@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Noise Atlas — 12 procedural noise systems compared</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  window.__ndErrors = [];
+  window.addEventListener("error", function (e) {
+    window.__ndErrors.push(String(e.message) + " @ " + (e.filename || "") + ":" + (e.lineno || ""));
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    window.__ndErrors.push("promise: " + String(e.reason));
+  });
+</script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>The Noise Atlas</h1>
+    <p class="sub">Twelve procedural noise systems, side by side — what each one is, how it behaves, and which knobs turn it.</p>
+  </div>
+  <div class="mode-toggle" role="tablist">
+    <button id="btn-compare" class="active">Compare all</button>
+    <button id="btn-explore">Explore</button>
+  </div>
+</header>
+
+<div id="toolbar">
+  <div class="tool">
+    <label for="seed">Seed</label>
+    <input id="seed" type="number" min="1" step="1">
+    <button id="dice" title="Randomize seed">🎲</button>
+  </div>
+  <div class="tool">
+    <label for="cmap">Colormap</label>
+    <select id="cmap"></select>
+  </div>
+  <div class="tool">
+    <label for="res">Resolution</label>
+    <select id="res"></select>
+  </div>
+  <div class="tool">
+    <label for="zoom">Zoom</label>
+    <input id="zoom" type="range" min="0.25" max="4" step="0.05" value="1">
+    <span id="zoom-val" class="tool-val">1.00×</span>
+  </div>
+  <div class="tool">
+    <label for="anim">Animate</label>
+    <label class="switch"><input id="anim" type="checkbox"><span class="slider-t"></span></label>
+  </div>
+  <div class="tool right">
+    <span id="render-ms" class="tool-val"></span>
+  </div>
+</div>
+
+<div id="layout">
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <section id="explore" hidden>
+      <div id="canvas-wrap">
+        <canvas id="big"></canvas>
+      </div>
+      <div id="side-panel">
+        <div id="info-card">
+          <h2 id="noise-title"></h2>
+          <p id="noise-tag" class="tagline"></p>
+          <div id="info"></div>
+        </div>
+        <div id="params-card">
+          <h3>Parameters</h3>
+          <div id="params"></div>
+        </div>
+      </div>
+    </section>
+    <section id="compare">
+      <div id="grid"></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>All renderings are generated live in your browser — no assets, no build step.
+     Wavelet noise is a simplified multi-scale thresholding variant of McGuire et&nbsp;al. (2015);
+     blue noise uses best-candidate dart throwing; colored noise uses a radix-2 FFT spectral filter.</p>
+</footer>
+
+<script src="js/noise-core.js"></script>
+<script src="js/color.js"></script>
+<script src="js/noises.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
